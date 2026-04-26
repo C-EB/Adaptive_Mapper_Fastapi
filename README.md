@@ -1,7 +1,6 @@
 # Plateforme d'Évaluation Adaptative — Documentation Générale
 
-> **Document destiné à un lecteur non technique.**
-> Ce fichier décrit l'application dans son ensemble : son objectif, ses utilisateurs, ses technologies, et la structure de ses données. Il peut servir de base à la rédaction d'un rapport de présentation.
+> Ce fichier décrit l'application dans son ensemble : son objectif, ses utilisateurs, ses technologies, et la structure de ses données.
 
 ---
 
@@ -52,14 +51,14 @@ L'application distingue trois rôles, chacun ayant accès à des fonctionnalité
 C'est le gestionnaire global de la plateforme. Il peut :
 - Créer, modifier et supprimer des comptes (élèves, enseignants, administrateurs)
 - Activer ou désactiver des comptes élèves
-- Créer et gérer les **fصols** (classes)
+- Créer et gérer les **classes**
 - Créer et gérer les **matières** (ex : Mathématiques, Arabe, Sciences)
 - Gérer la **banque centrale de questions** pour toutes les matières
 - Voir les statistiques globales de la plateforme (nombre d'élèves, enseignants, etc.)
 
 ### 👩‍🏫 L'Enseignant
 C'est l'animateur des sessions d'examen. Il peut :
-- Consulter les fصols qui lui sont assignés
+- Consulter les **classes** qui lui sont assignés
 - Ouvrir et fermer une session d'examen pour une classe et une matière précises
 - Générer un **code d'accès à 4 chiffres** que les élèves utilisent pour entrer dans l'examen
 - Consulter les résultats et les rapports de chaque élève
@@ -89,7 +88,7 @@ L'algorithme de sélection des questions fonctionne selon les règles suivantes 
 
 ### 4.2 Gestion des sessions
 Chaque session d'examen est une entité unique :
-- Elle est liée à un **fصل précis** et à une **matière précise**
+- Elle est liée à une **classe précise** et à une **matière précise**
 - Elle génère un **code à 4 chiffres** unique, valide uniquement pendant la durée d'ouverture
 - L'enseignant peut **fermer la session** à tout moment, ce qui arrête les examens en cours
 - Un élève qui a terminé son examen dans une session ne peut pas le repasser dans la même session (sauf autorisation de l'enseignant)
@@ -116,7 +115,7 @@ Chaque session d'examen dispose d'un **compte à rebours de 40 minutes**. Si le 
 
 ## 5. Technologies utilisées (la pile technique)
 
-> **Note pour le lecteur non technique :** Une "pile technique" désigne l'ensemble des outils logiciels utilisés pour construire une application. Chaque outil a un rôle précis, comme les matériaux d'une construction.
+> Une "pile technique" désigne l'ensemble des outils logiciels utilisés pour construire une application. Chaque outil a un rôle précis, comme les matériaux d'une construction.
 
 ### 5.1 Le Serveur — FastAPI (Python)
 
@@ -309,11 +308,11 @@ C'est la table centrale. Elle contient **tous les comptes** de la plateforme, qu
 | `is_active` | Booléen | `true` = compte activé, `false` = en attente d'activation |
 | `can_take_test` | Booléen | `true` = l'élève peut passer l'examen |
 | `current_quiz_state` | JSON | Sauvegarde en cours d'examen (pour reprendre après déconnexion) |
-| `class_id` | Entier | Pour les élèves : identifiant de leur fصل |
+| `class_id` | Entier | Pour les élèves : identifiant de leur calsse |
 
 ---
 
-### Table `classes` — Les classes (fصول)
+### Table `classes` — Les classes
 
 Représente les classes scolaires.
 
@@ -412,8 +411,8 @@ Ces deux tables gèrent les associations **plusieurs à plusieurs** :
                         │               ADMINISTRATEUR                     │
                         │                                                  │
                         │  • Gère les comptes (créer / activer / supprimer)│
-                        │  • Crée les fصول et les matières                │
-                        │  • Affecte les enseignants aux fصول/matières    │
+                        │  • Crée les classes et les matières                │
+                        │  • Affecte les enseignants aux /matières    │
                         │  • Gère la banque centrale de questions          │
                         └──────────────────────┬───────────────────────────┘
                                                │ configure
@@ -430,7 +429,7 @@ Ces deux tables gèrent les associations **plusieurs à plusieurs** :
                         ┌─────────────────────────┐            │
                         │       ENSEIGNANT         │◄───────────┘
                         │                         │
-                        │  • Voit ses fصول       │
+                        │  • Voit ses classes       │
                         │  • Ouvre/ferme sessions │
                         │  • Génère code d'accès  │
                         │  • Consulte résultats   │
@@ -564,6 +563,3 @@ Voici le déroulement complet d'une session d'examen, du point de vue de chaque 
 | **Algorithme adaptatif** | Niveaux 1–5, changement dynamique de difficulté et de sujet |
 | **Déploiement** | Serveur local ou cloud (compatible Linux) |
 
----
-
-*Document généré le 26 avril 2026 — Projet AdaptiveMapper*
